@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - KPR Smart Booking</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(0, 55, 45, 0.72),
+                    rgba(0, 55, 45, 0.72)
+                ),
+                url("{{ url_for('static', filename='images/kpr.jpg') }}");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            color: #173b5c;
+        }
+
+
+        /* HEADER */
+
+        .header {
+
+            height: 85px;
+
+            padding: 10px 45px;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .logo img {
+
+            width: 90px;
+
+            height: 65px;
+
+            object-fit: contain;
+        }
+
+
+        .header-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+        }
+
+
+        .admin-name {
+
+            color: #124b86;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+
+        .logout-btn {
+
+            background: #124b86;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 20px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+
+        .logout-btn:hover {
+
+            background: #0b3968;
+        }
+
+
+        /* MAIN */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1200px;
+
+            margin: 40px auto;
+        }
+
+
+        .page-title {
+
+            color: white;
+
+            text-align: center;
+
+            font-size: 38px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .page-subtitle {
+
+            color: white;
+
+            text-align: center;
+
+            font-size: 17px;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* DASHBOARD GRID */
+
+        .dashboard-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .stat-card {
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.18);
+        }
+
+
+        .stat-card h3 {
+
+            color: #124b86;
+
+            font-size: 18px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .stat-number {
+
+            color: #078447;
+
+            font-size: 35px;
+
+            font-weight: bold;
+        }
+
+
+        /* ADD DRIVER */
+
+        .add-driver-card {
+
+            background: rgba(255, 255, 255, 0.97);
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.20);
+
+            max-width: 750px;
+
+            margin: 0 auto 35px;
+        }
+
+
+        .add-driver-card h2 {
+
+            text-align: center;
+
+            color: #124b86;
+
+            margin-bottom: 25px;
+
+            font-size: 27px;
+        }
+
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 20px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .form-group.full {
+
+            grid-column: 1 / -1;
+        }
+
+
+        .form-group label {
+
+            color: #164f3e;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccd5d9;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        .form-group input:focus {
+
+            border-color: #078447;
+
+            box-shadow:
+                0 0 0 2px rgba(7, 132, 71, 0.12);
+        }
+
+
+        .add-btn {
+
+            display: block;
+
+            width: 220px;
+
+            margin: 25px auto 0;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #078447;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .add-btn:hover {
+
+            background: #056b39;
+        }
+
+
+        /* DRIVER TABLE */
+
+        .drivers-card {
+
+            background: rgba(255, 255, 255, 0.97);
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.20);
+
+            overflow-x: auto;
+        }
+
+
+        .drivers-card h2 {
+
+            color: #124b86;
+
+            margin-bottom: 20px;
+
+            text-align: center;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 600px;
+        }
+
+
+        th {
+
+            background: #124b86;
+
+            color: white;
+
+            padding: 13px;
+
+            text-align: left;
+        }
+
+
+        td {
+
+            padding: 13px;
+
+            border-bottom: 1px solid #e0e0e0;
+
+            color: #34495e;
+        }
+
+
+        tr:hover {
+
+            background: #f5f9f7;
+        }
+
+
+        .empty-message {
+
+            text-align: center;
+
+            color: #777;
+
+            padding: 20px;
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+
+            margin-top: 40px;
+
+            background: #073b70;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+            font-size: 14px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .header {
+
+                padding: 10px 20px;
+            }
+
+
+            .header-right {
+
+                gap: 10px;
+            }
+
+
+            .admin-name {
+
+                display: none;
+            }
+
+
+            .dashboard-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-group.full {
+
+                grid-column: auto;
+            }
+
+
+            .page-title {
+
+                font-size: 30px;
+            }
+
+
+            .add-driver-card {
+
+                padding: 25px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+
+        <div class="logo">
+
+            <img
+                src="{{ url_for('static', filename='images/kprnewlogo.png') }}"
+                alt="KPR Logo"
+            >
+
+        </div>
+
+
+        <div class="header-right">
+
+            <span class="admin-name">
+
+                {{ admin_email }}
+
+            </span>
+
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="logout-btn"
+            >
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+
+        <h1 class="page-title">
+
+            Admin Dashboard
+
+        </h1>
+
+
+        <p class="page-subtitle">
+
+            Manage drivers and monitor KPR Smart Booking
+
+        </p>
+
+
+
+        <!-- STATISTICS -->
+
+        <div class="dashboard-grid">
+
+
+            <div class="stat-card">
+
+                <h3>
+
+                    Total Students
+
+                </h3>
+
+                <div class="stat-number">
+
+                    {{ student_count }}
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>
+
+                    Total Drivers
+
+                </h3>
+
+                <div class="stat-number">
+
+                    {{ driver_count }}
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>
+
+                    Total Trips
+
+                </h3>
+
+                <div class="stat-number">
+
+                    {{ trip_count }}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ADD DRIVER -->
+
+        <section class="add-driver-card">
+
+
+            <h2>
+
+                Add Auto Driver
+
+            </h2>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('add_driver') }}"
+                autocomplete="off"
+            >
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="name">
+
+                            Driver Name
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter driver name"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+
+                            Phone Number
+
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="auto_number">
+
+                            Auto Number
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="auto_number"
+                            name="auto_number"
+                            placeholder="Example: TN38AB1234"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">
+
+                            Driver Password
+
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create driver password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="add-btn"
+                >
+
+                    Add Driver
+
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- DRIVER LIST -->
+
+        <section class="drivers-card">
+
+
+            <h2>
+
+                Registered Drivers
+
+            </h2>
+
+
+            {% if drivers %}
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Phone
+                        </th>
+
+                        <th>
+                            Auto Number
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for driver in drivers %}
+
+                    <tr>
+
+                        <td>
+                            {{ driver.name }}
+                        </td>
+
+                        <td>
+                            {{ driver.phone }}
+                        </td>
+
+                        <td>
+                            {{ driver.auto_number }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+
+            </table>
+
+            {% else %}
+
+            <div class="empty-message">
+
+                No drivers have been added yet.
+
+            </div>
+
+            {% endif %}
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        KPR Smart Booking © 2026
+
+    </footer>
+
+
+</body>
+
+</html>

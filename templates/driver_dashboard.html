@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Dashboard - KPR Smart Booking</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 50, 40, 0.35),
+                    rgba(0, 35, 80, 0.35)
+                ),
+                url("{{ url_for('static', filename='college.jpg') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            color: #173f70;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1400px;
+            margin: 40px auto;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(8px);
+
+            border-radius: 25px;
+            padding: 35px 40px;
+
+            margin-bottom: 35px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .welcome-box h1 {
+            margin: 0 0 10px 0;
+
+            font-size: 46px;
+            color: #174b7d;
+        }
+
+        .welcome-box p {
+            font-size: 23px;
+            color: #555;
+
+            margin: 0;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(8px);
+
+            border-radius: 25px;
+
+            padding: 35px 40px;
+
+            margin-bottom: 35px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            font-size: 34px;
+
+            margin-top: 0;
+            margin-bottom: 25px;
+
+            color: #174b7d;
+        }
+
+        .trip-card {
+            background: rgba(255, 255, 255, 0.96);
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            border: 1px solid #dbe5ee;
+
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .trip-time {
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #174b7d;
+
+            margin-bottom: 12px;
+        }
+
+        .trip-info {
+            font-size: 20px;
+
+            color: #555;
+
+            line-height: 1.7;
+        }
+
+        .accept-btn {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 13px 28px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #0b8f4d;
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .accept-btn:hover {
+            background: #08783f;
+        }
+
+        .accepted-card {
+            background: #f8fffb;
+
+            border-left: 7px solid #0b8f4d;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+        }
+
+        .accepted-title {
+            font-size: 27px;
+
+            font-weight: bold;
+
+            color: #0b7040;
+
+            margin-bottom: 15px;
+        }
+
+        .student-list {
+            margin-top: 15px;
+
+            padding: 15px;
+
+            background: #ffffff;
+
+            border-radius: 12px;
+        }
+
+        .student-list p {
+            margin: 8px 0;
+
+            font-size: 17px;
+
+            color: #444;
+        }
+
+        .empty-box {
+            background: rgba(255,255,255,0.95);
+
+            border-radius: 15px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            font-size: 22px;
+
+            color: #666;
+        }
+
+        .logout {
+            text-align: center;
+
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .logout a {
+            display: inline-block;
+
+            padding: 13px 30px;
+
+            background: #174b7d;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+        .logout a:hover {
+            background: #0e3559;
+        }
+
+        footer {
+            background: #073b78;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+
+            .container {
+                width: 94%;
+            }
+
+            .welcome-box h1 {
+                font-size: 34px;
+            }
+
+            .section h2 {
+                font-size: 27px;
+            }
+
+            .trip-time {
+                font-size: 24px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ========================= -->
+    <!-- WELCOME -->
+    <!-- ========================= -->
+
+    <div class="welcome-box">
+
+        <h1>
+            Welcome,
+            {{ driver.name }}!
+        </h1>
+
+        <p>
+            Here are the available trips and your accepted trips.
+        </p>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- AVAILABLE TRIPS -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <h2>
+            🚕 Available Trip Slots
+        </h2>
+
+
+        {% if pending_trips %}
+
+            {% for trip in pending_trips %}
+
+                <div class="trip-card">
+
+                    <div class="trip-time">
+                        🕐 {{ trip.slot_time }}
+                    </div>
+
+                    <div class="trip-info">
+
+                        👥
+                        {{ trip.members_count }}
+                        / 8 students
+
+                        <br>
+
+                        🪑
+                        {{ 8 - trip.members_count }}
+                        seats available
+
+                    </div>
+
+
+                    <form
+                        action="{{ url_for('accept_trip', trip_id=trip.id) }}"
+                        method="POST"
+                    >
+
+                        <button
+                            type="submit"
+                            class="accept-btn"
+                        >
+                            Accept Trip
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-box">
+
+                No available trip slots right now.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- ACCEPTED TRIPS -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <h2>
+            ✅ My Accepted Trip
+        </h2>
+
+
+        {% if accepted_trips %}
+
+            {% for trip in accepted_trips %}
+
+                <div class="accepted-card">
+
+                    <div class="accepted-title">
+
+                        ✅ Trip Accepted
+
+                    </div>
+
+
+                    <div class="trip-time">
+
+                        🕐 {{ trip.slot_time }}
+
+                    </div>
+
+
+                    <div class="trip-info">
+
+                        👥
+                        {{ trip.members_count }}
+                        / 8 students
+
+                        <br>
+
+                        🪑
+                        {{ 8 - trip.members_count }}
+                        seats available
+
+                        <br>
+
+                        📌
+                        Status:
+                        <strong>
+                            Accepted
+                        </strong>
+
+                    </div>
+
+
+                    <!-- STUDENTS -->
+                    {% if trip.students %}
+
+                        <div class="student-list">
+
+                            <strong>
+                                👥 Students in this trip:
+                            </strong>
+
+                            {% for student in trip.students %}
+
+                                <p>
+                                    📧
+                                    {{ student.college_email }}
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-box">
+
+                You have not accepted any trip yet.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- LOGOUT -->
+    <!-- ========================= -->
+
+    <div class="logout">
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    KPR Smart Booking © 2026
+
+</footer>
+
+</body>
+</html>

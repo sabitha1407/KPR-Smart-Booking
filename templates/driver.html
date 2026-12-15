@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Login - KPR Smart Booking</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 45, 35, 0.38),
+                    rgba(0, 45, 35, 0.38)
+                ),
+                url("{{ url_for('static', filename='images/kpr.jpg') }}");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+        }
+
+        .login-container {
+
+            width: 90%;
+
+            max-width: 430px;
+
+            background: rgba(255, 255, 255, 0.93);
+
+            backdrop-filter: blur(12px);
+
+            -webkit-backdrop-filter: blur(12px);
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo {
+
+            text-align: center;
+
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+
+            width: 100px;
+
+            height: 100px;
+
+            object-fit: contain;
+        }
+
+        .title {
+
+            text-align: center;
+
+            color: #07543d;
+
+            margin-bottom: 8px;
+
+            font-size: 28px;
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #666;
+
+            font-size: 15px;
+
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #164f3e;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+        .form-group input {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #cbd5d2;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .form-group input:focus {
+
+            border-color: #078447;
+
+            box-shadow:
+                0 0 0 2px rgba(7, 132, 71, 0.12);
+        }
+
+        .login-btn {
+
+            width: 100%;
+
+            border: none;
+
+            background: #078447;
+
+            color: white;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+
+            background: #056b39;
+        }
+
+        .back-home {
+
+            text-align: center;
+
+            margin-top: 20px;
+        }
+
+        .back-home a {
+
+            color: #124d73;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .back-home a:hover {
+
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+
+            .login-container {
+
+                width: 92%;
+
+                padding: 28px 22px;
+            }
+
+            .logo img {
+
+                width: 80px;
+
+                height: 80px;
+            }
+
+            .title {
+
+                font-size: 24px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-container">
+
+
+        <div class="logo">
+
+            <img
+                src="{{ url_for('static', filename='images/kprnewlogo.png') }}"
+                alt="KPR Logo"
+            >
+
+        </div>
+
+
+        <h1 class="title">
+
+            Driver Login
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            KPR Smart Booking
+
+        </p>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('driver') }}"
+            autocomplete="off"
+        >
+
+
+            <div class="form-group">
+
+                <label for="phone">
+
+                    Phone Number
+
+                </label>
+
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    autocomplete="off"
+                    value=""
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+
+                    Password
+
+                </label>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="new-password"
+                    value=""
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-btn"
+            >
+
+                Login
+
+            </button>
+
+
+        </form>
+
+
+        <div class="back-home">
+
+            <a href="{{ url_for('home') }}">
+
+                ← Back to Home
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

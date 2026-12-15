@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>KPR Smart Booking</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 55, 45, 0.58),
+                    rgba(0, 55, 45, 0.58)
+                ),
+                url("{{ url_for('static', filename='images/kpr.jpg') }}");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            color: white;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+
+            width: 100%;
+
+            height: 120px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            padding: 20px 55px;
+
+            background: rgba(0, 55, 45, 0.35);
+        }
+
+
+        .logo img {
+
+            width: 115px;
+
+            height: 80px;
+
+            object-fit: contain;
+        }
+
+
+        .learn-beyond {
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            padding-top: 12px;
+
+            color: white;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+
+            text-align: center;
+
+            padding: 45px 20px 25px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 58px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .hero h1 .smart {
+
+            color: #4ee58b;
+        }
+
+
+        .hero p {
+
+            font-size: 25px;
+
+            font-weight: 500;
+
+            margin-bottom: 10px;
+
+            color: white;
+        }
+
+
+        /* =========================
+           ROLE CARDS
+        ========================= */
+
+        .cards-container {
+
+            width: 90%;
+
+            max-width: 1450px;
+
+            margin: 25px auto 70px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 38px;
+        }
+
+
+        .role-card {
+
+            width: 32%;
+
+            min-height: 400px;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-radius: 22px;
+
+            padding: 45px 35px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.22);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .role-card:hover {
+
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.30);
+        }
+
+
+        /* =========================
+           ICON
+        ========================= */
+
+        .icon {
+
+            width: 82px;
+
+            height: 82px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+            font-size: 48px;
+        }
+
+
+        /* =========================
+           CARD TITLE
+        ========================= */
+
+        .role-card h2 {
+
+            color: #124b86;
+
+            font-size: 32px;
+
+            margin-bottom: 22px;
+        }
+
+
+        /* =========================
+           CARD DESCRIPTION
+        ========================= */
+
+        .role-card p {
+
+            color: #3e4f63;
+
+            font-size: 19px;
+
+            line-height: 1.55;
+
+            min-height: 75px;
+
+            max-width: 360px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================= */
+
+        .login-button {
+
+            display: inline-block;
+
+            width: 220px;
+
+            padding: 15px 20px;
+
+            border-radius: 9px;
+
+            background: #124b86;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-top: auto;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .login-button:hover {
+
+            background: #0b3968;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+
+            width: 100%;
+
+            background: #073b70;
+
+            padding: 25px;
+
+            text-align: center;
+
+            font-size: 17px;
+
+            color: white;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .hero h1 {
+
+                font-size: 45px;
+            }
+
+
+            .hero p {
+
+                font-size: 20px;
+            }
+
+
+            .cards-container {
+
+                gap: 20px;
+            }
+
+
+            .role-card {
+
+                padding: 35px 20px;
+            }
+
+
+            .role-card h2 {
+
+                font-size: 27px;
+            }
+
+
+            .role-card p {
+
+                font-size: 16px;
+            }
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 750px) {
+
+            .header {
+
+                height: 100px;
+
+                padding: 15px 25px;
+            }
+
+
+            .logo img {
+
+                width: 90px;
+
+                height: 65px;
+            }
+
+
+            .learn-beyond {
+
+                font-size: 16px;
+            }
+
+
+            .hero {
+
+                padding-top: 35px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 38px;
+            }
+
+
+            .hero p {
+
+                font-size: 17px;
+
+                line-height: 1.5;
+            }
+
+
+            .cards-container {
+
+                width: 90%;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                gap: 25px;
+
+                margin-bottom: 40px;
+            }
+
+
+            .role-card {
+
+                width: 100%;
+
+                max-width: 450px;
+
+                min-height: 350px;
+            }
+
+
+            .role-card h2 {
+
+                font-size: 28px;
+            }
+
+
+            .role-card p {
+
+                font-size: 17px;
+            }
+
+
+            .footer {
+
+                font-size: 14px;
+            }
+
+        }
+
+
+        /* =========================
+           SMALL MOBILE
+        ========================= */
+
+        @media (max-width: 450px) {
+
+            .header {
+
+                padding: 12px 18px;
+            }
+
+
+            .logo img {
+
+                width: 75px;
+
+                height: 55px;
+            }
+
+
+            .learn-beyond {
+
+                font-size: 14px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 31px;
+            }
+
+
+            .hero p {
+
+                font-size: 15px;
+            }
+
+
+            .role-card {
+
+                min-height: 330px;
+
+                padding: 30px 20px;
+            }
+
+
+            .icon {
+
+                font-size: 42px;
+            }
+
+
+            .role-card h2 {
+
+                font-size: 25px;
+            }
+
+
+            .role-card p {
+
+                font-size: 15px;
+            }
+
+
+            .login-button {
+
+                width: 190px;
+
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header class="header">
+
+
+        <div class="logo">
+
+            <img
+                src="{{ url_for('static', filename='images/kprnewlogo.png') }}"
+                alt="KPR Logo"
+            >
+
+        </div>
+
+
+        <div class="learn-beyond">
+
+            learn beyond
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+
+        <h1>
+
+            KPR
+            <span class="smart">
+                Smart Booking
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            Same Campus • Same Destination • Together
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         ROLE CARDS
+    ========================= -->
+
+    <section class="cards-container">
+
+
+        <!-- STUDENT -->
+
+        <div class="role-card">
+
+
+            <div class="icon">
+
+                🎓
+
+            </div>
+
+
+            <h2>
+
+                Student
+
+            </h2>
+
+
+            <p>
+
+                Create or join a travel time slot
+                with other students.
+
+            </p>
+
+
+            <a
+                href="{{ url_for('student') }}"
+                class="login-button"
+            >
+
+                Student Login
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- AUTO DRIVER -->
+
+        <div class="role-card">
+
+
+            <div class="icon">
+
+                🛺
+
+            </div>
+
+
+            <h2>
+
+                Auto Driver
+
+            </h2>
+
+
+            <p>
+
+                View available student trips
+                and accept a time slot.
+
+            </p>
+
+
+            <a
+                href="{{ url_for('driver') }}"
+                class="login-button"
+            >
+
+                Driver Login
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- ADMIN -->
+
+        <div class="role-card">
+
+
+            <div class="icon">
+
+                ⚙️
+
+            </div>
+
+
+            <h2>
+
+                Admin
+
+            </h2>
+
+
+            <p>
+
+                Manage students, auto drivers
+                and trips.
+
+            </p>
+
+
+            <a
+                href="{{ url_for('admin') }}"
+                class="login-button"
+            >
+
+                Admin Login
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer class="footer">
+
+        KPR Smart Booking © 2026
+
+    </footer>
+
+
+</body>
+
+</html>

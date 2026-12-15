@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Student Account - KPR Smart Booking</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 45, 35, 0.38),
+                    rgba(0, 45, 35, 0.38)
+                ),
+                url("{{ url_for('static', filename='images/kpr.jpg') }}");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+        }
+
+
+        /* =====================================
+           REGISTER CONTAINER
+        ===================================== */
+
+        .register-container {
+
+            width: 90%;
+
+            max-width: 450px;
+
+            background: rgba(255, 255, 255, 0.93);
+
+            backdrop-filter: blur(12px);
+
+            -webkit-backdrop-filter: blur(12px);
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* =====================================
+           LOGO
+        ===================================== */
+
+        .logo {
+
+            text-align: center;
+
+            margin-bottom: 18px;
+        }
+
+
+        .logo img {
+
+            width: 95px;
+
+            height: 95px;
+
+            object-fit: contain;
+        }
+
+
+        /* =====================================
+           TITLE
+        ===================================== */
+
+        .title {
+
+            text-align: center;
+
+            color: #07543d;
+
+            font-size: 27px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #666;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =====================================
+           FORM
+        ===================================== */
+
+        .form-group {
+
+            margin-bottom: 18px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #164f3e;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #cbd5d2;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+
+        .form-group input:focus {
+
+            border-color: #078447;
+
+            box-shadow:
+                0 0 0 2px rgba(7, 132, 71, 0.12);
+        }
+
+
+        /* =====================================
+           CREATE ACCOUNT BUTTON
+        ===================================== */
+
+        .register-btn {
+
+            width: 100%;
+
+            border: none;
+
+            background: #078447;
+
+            color: white;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+        }
+
+
+        .register-btn:hover {
+
+            background: #056b39;
+        }
+
+
+        /* =====================================
+           LOGIN LINK
+        ===================================== */
+
+        .login-section {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #666;
+
+            font-size: 14px;
+        }
+
+
+        .login-section a {
+
+            color: #078447;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .login-section a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================
+           BACK HOME
+        ===================================== */
+
+        .back-home {
+
+            text-align: center;
+
+            margin-top: 17px;
+        }
+
+
+        .back-home a {
+
+            color: #124d73;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .back-home a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 500px) {
+
+            .register-container {
+
+                width: 92%;
+
+                padding: 28px 22px;
+            }
+
+
+            .logo img {
+
+                width: 80px;
+
+                height: 80px;
+            }
+
+
+            .title {
+
+                font-size: 24px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="register-container">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <img
+                src="{{ url_for('static', filename='images/kprnewlogo.png') }}"
+                alt="KPR Logo"
+            >
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h1 class="title">
+
+            Create Student Account
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            KPR Smart Booking
+
+        </p>
+
+
+
+        <!-- =================================
+             REGISTRATION FORM
+        ================================== -->
+
+        <form
+            method="POST"
+            action="{{ url_for('student_register') }}"
+            autocomplete="off"
+        >
+
+
+            <!-- COLLEGE EMAIL -->
+
+            <div class="form-group">
+
+                <label for="college_email">
+
+                    College Email
+
+                </label>
+
+
+                <input
+                    type="email"
+                    id="college_email"
+                    name="college_email"
+                    placeholder="Enter your college email"
+                    autocomplete="off"
+                    value=""
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+
+                    Password
+
+                </label>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    value=""
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="confirm_password">
+
+                    Confirm Password
+
+                </label>
+
+
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    value=""
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- CREATE ACCOUNT -->
+
+            <button
+                type="submit"
+                class="register-btn"
+            >
+
+                Create Account
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- =================================
+             LOGIN LINK
+        ================================== -->
+
+        <div class="login-section">
+
+            Already have an account?
+
+            <a href="{{ url_for('student') }}">
+
+                Login
+
+            </a>
+
+        </div>
+
+
+
+        <!-- =================================
+             BACK HOME
+        ================================== -->
+
+        <div class="back-home">
+
+            <a href="{{ url_for('home') }}">
+
+                ← Back to Home
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>
