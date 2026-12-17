@@ -13,22 +13,16 @@
             box-sizing: border-box;
         }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-
-    /* Original KPR Campus Background - Full Clarity */
-    background-image: url("{{ url_for('static', filename='images/kpr.jpg') }}");
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    color: #172554;
-}
-
-        
-        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            background-image: url("{{ url_for('static', filename='images/kpr.jpg') }}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #172554;
+        }
 
         /* HEADER */
         .header {
@@ -278,6 +272,31 @@ body {
             color: #777;
             font-size: 14px;
             margin-bottom: 20px;
+        }
+
+        /* ACCEPTED DRIVER DETAILS IN AVAILABLE TRIPS */
+        .available-driver-box {
+            background: #effdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 9px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .available-driver-box h4 {
+            color: #15803d;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .available-driver-box p {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .available-driver-box strong {
+            color: #172554;
         }
 
         .join-button {
@@ -532,6 +551,37 @@ body {
                         {{ 8 - trip.members_count }} seats available
                     </p>
 
+                    <!-- SHOW DRIVER DETAILS IF DRIVER ACCEPTED -->
+                    {% if trip.driver %}
+
+                    <div class="available-driver-box">
+                        <h4>🚕 Accepted Driver</h4>
+
+                        <p>
+                            <strong>Driver Name:</strong>
+                            {{ trip.driver.name }}
+                        </p>
+
+                        <p>
+                            <strong>Phone:</strong>
+                            {{ trip.driver.phone }}
+                        </p>
+
+                        <p>
+                            <strong>Auto Number:</strong>
+                            {{ trip.driver.auto_number }}
+                        </p>
+                    </div>
+
+                    {% else %}
+
+                    <div class="waiting-box">
+                        Waiting for a driver to accept this trip.
+                    </div>
+
+                    {% endif %}
+
+                    <!-- JOIN TRIP -->
                     <form
                         action="{{ url_for('join_trip', trip_id=trip.id) }}"
                         method="POST"
