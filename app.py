@@ -298,17 +298,8 @@ def student_dashboard():
 
     # --------------------------------------------------------
     # AVAILABLE TRIPS
-    #
-    # Status is NOT checked.
-    #
-    # A trip is available when:
-    #
-    # members_count < 8
-    #
-    # AND
-    #
-    # driver_id is NULL
-    #
+    # Show every trip with seats remaining, even if a driver
+    # has already accepted it. Hide only trips that are full.
     # --------------------------------------------------------
 
     available_trips = []
@@ -317,36 +308,39 @@ def student_dashboard():
 
         try:
             members_count = int(
-                trip.get(
-                    "members_count",
-                    0
-                )
+                trip.get("members_count", 0)
             )
         except (TypeError, ValueError):
             members_count = 0
 
-        # Full trip should not appear.
-
+        # Hide trips only when all 8 seats are occupied.
         if members_count >= 8:
             continue
 
-        # Already accepted by a driver.
-
-        driver_id = trip.get("driver_id")
-
-        if (
-            driver_id is not None
-            and str(driver_id).strip() != ""
-        ):
-            continue
-
-        # Don't show student's own current trip.
-
+        # Don't show the student's own current trip.
         if (
             current_trip_id is not None
-            and trip.get("id") == current_trip_id
+            and str(trip.get("id")) == str(current_trip_id)
         ):
             continue
+
+        # Get accepted driver's details for available-trip cards.
+        # Driver details are shown only after a driver accepts.
+        # The HTML template expects these fields inside trip["driver"].
+        trip["driver"] = None
+        driver_id = trip.get("driver_id")
+
+        if driver_id is not None and str(driver_id).strip() != "":
+            driver_response = (
+                supabase
+                .table("drivers")
+                .select("name, phone, auto_number")
+                .eq("id", driver_id)
+                .execute()
+            )
+
+            if driver_response.data:
+                trip["driver"] = driver_response.data[0]
 
         available_trips.append(trip)
 
@@ -529,17 +523,6 @@ def join_trip(trip_id):
         return "Trip not found."
 
     trip = trip_response.data[0]
-
-    # --------------------------------------------------------
-    # DRIVER ALREADY ACCEPTED
-    # --------------------------------------------------------
-
-    if trip.get("driver_id"):
-
-        return (
-            "This trip has already been "
-            "accepted by a driver."
-        )
 
     # --------------------------------------------------------
     # CHECK CAPACITY
